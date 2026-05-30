@@ -1,16 +1,28 @@
+//app.js
 import express from 'express';
 import dotenv from 'dotenv';
-const app = express()
-dotenv.config()
+import connectDB from './config/db.js';
+import userRoutes from './routes/user.js';
+
+// Configurar dotenv
+dotenv.config();
+
+// Conectar a MongoDB Atlas
+connectDB();
+
+const app = express();
+
+app.use(express.json());
 
 app.get('/', (req, res) => {
-    res.send('hola mundo')
-})
+    res.send('hola mundo');
+});
 
-const PORT = process.env.PORT;
+// Registrar rutas
+app.use('/api/users', userRoutes);
+
+const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
-    console.log(`escucha desde ${PORT}`)
-})
-
-console.log(express)
+    console.log(`Servidor activo y escuchando en el puerto ${PORT}`);
+});
